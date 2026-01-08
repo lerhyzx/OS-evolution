@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolution of Operating System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #6a5acd, #b3e5fc);
+      color: #2d2d2d;
+      overflow-x: hidden;
+    }
+
+    /* ================= NAVBAR ================= */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1.5rem;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      color: #6a5acd;
+      font-size: 1.1rem;
+    }
+
+    .logo span {
+      font-size: 1.5rem;
+      margin-right: 0.5rem;
+    }
+
+    .search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #6a5acd, #b3e5fc);
+  padding: 2px;
+  border-radius: 30px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 0.45rem 2.2rem 0.45rem 0.9rem;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  min-width: 220px;
+  background: #ffffff;
+  transition: box-shadow 0.3s ease, width 0.3s ease;
+}
+
+.search-box input:focus {
+  box-shadow: 0 0 0 3px rgba(106,90,205,0.35);
+  width: 260px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 10px;
+  font-size: 1rem;
+  color: #6a5acd;
+  pointer-events: none;
+}
+
+
+    /* ================= HEADER ================= */
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 2rem;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: #ffffff;
+    }
+
+    header p {
+      max-width: 750px;
+      margin: 1.5rem 0;
+      color: #f1f1f1;
+    }
+
+    .btn {
+      background: #ffffff;
+      color: #6a5acd;
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    /* ================= CONTENT ================= */
+    section {
+      padding: 4rem 2rem;
+      background: #f8f9ff;
+    }
+
+    .timeline {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .stage {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(6px);
+      margin: 3rem 0;
+      padding: 2rem;
+      border-radius: 18px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease;
+    }
+
+    .stage.show { opacity: 1; transform: translateY(0); }
+    .stage:nth-child(even) { flex-direction: row-reverse; }
+
+    .stage-content { flex: 1; }
+    .stage-content h2 { color: #6a5acd; margin-bottom: 0.6rem; }
+
+    .stage-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .stage-image img {
+      max-width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      transition: transform 0.6s ease, filter 0.6s ease;
+    }
+
+    .stage:hover img {
+      transform: scale(1.1) rotate(2deg);
+      filter: drop-shadow(0 10px 20px rgba(106,90,205,0.5));
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #6a5acd;
+      color: #ffffff;
+      padding: 3rem 2rem;
+    }
+
+    footer h3 { margin-bottom: 1rem; }
+    footer ul { margin-left: 1.5rem; list-style: square; }
+
+    @media (max-width: 900px) {
+      .stage, .stage:nth-child(even) { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <div class="nav-left">
+    <div class="logo">
+      <span>🖥️</span>
+      <span class="logo-text">OS Evolution</span>
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search era (e.g. 1970s, UNIX)">
+      <span class="search-icon">🔍</span>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ================= HEADER ================= -->
+<header>
+  <h1>Evolution of Operating System</h1>
+  <p>
+    Explore how operating systems evolved from manual computing to modern mobile, cloud, and AI-driven platforms.
+  </p>
+  <button class="btn" onclick="document.getElementById('content').scrollIntoView({behavior:'smooth'})">Learn More</button>
+</header>
+
+<!-- ================= TIMELINE ================= -->
+<section id="content">
+  <div class="timeline" id="timeline">
+
+    <div class="stage" data-keywords="1940s 1950s punched cards batch">
+      <div class="stage-image"><img src="images/1940s_punched_cards.png"></div>
+      <div class="stage-content"><h2>1940s–1950s</h2><p>In the earliest days of electronic computing, there were no operating systems in the modern sense. Computers like the ENIAC were massive machines that required programmers to interact directly with the hardware by manually plugging in cables or flipping switches. By the early 1950s, the process became slightly more efficient with the introduction of punched cards. Users would submit their programs on stacks of paper cards to a professional operator. To minimize idle time, "Batch Processing" was developed, where the computer would automatically load and run a series of jobs one after another without human intervention between each task.</p></div>
+    </div>
+
+    <div class="stage" data-keywords="1960s mainframe timesharing">
+      <div class="stage-image"><img src="images/1960s_mainframe.png"></div>
+      <div class="stage-content"><h2>1960s</h2><p>The 1960s saw the birth of powerful mainframe computers, most notably the IBM System/360. This era introduced multiprogramming, a revolutionary concept where the operating system kept several jobs in memory at once. If one program had to wait for a slow input/output task (like reading from a tape), the OS would switch the CPU to another job, significantly increasing efficiency. This decade also birthed the first "Time-Sharing" systems, which allowed multiple users to interact with the computer simultaneously, giving each the illusion they had the entire machine to themselves.</p></div>
+    </div>
+
+    <div class="stage" data-keywords="1970s unix">
+      <div class="stage-image"><img src="images/1970s_unix.png"></div>
+      <div class="stage-content"><h2>1970s</h2><p>The 1970s were defined by the creation of UNIX at Bell Labs by Ken Thompson and Dennis Ritchie. Unlike previous operating systems that were tied to specific hardware, UNIX was eventually rewritten in the C programming language, making it the first truly portable OS. This era shifted user interaction toward the terminal, where users typed commands into a command-line interface (CLI) to navigate a hierarchical file system. UNIX’s philosophy of "small, modular tools that do one thing well" became the gold standard for software development and laid the groundwork for the modern internet.</p></div>
+    </div>
+
+    <div class="stage" data-keywords="1980s pc msdos windows macintosh">
+      <div class="stage-image"><img src="images/1980s_pc.png"></div>
+      <div class="stage-content"><h2>1980s</h2><p>In the 1980s, computing moved from large air-conditioned rooms into the home. Early personal computers (PCs) like the Apple II and the IBM PC initially ran on text-based systems like MS-DOS. However, the decade is most famous for the popularization of the Graphical User Interface (GUI). Inspired by work at Xerox PARC, Apple released the Macintosh in 1984, which replaced cryptic commands with icons, windows, and a mouse. Microsoft followed shortly after with the first versions of Windows, forever changing the way non-experts interacted with technology.</p></div>
+    </div>
+
+    <div class="stage" data-keywords="1990s linux open source gui">
+      <div class="stage-image"><img src="images/1990s_linux.png"></div>
+      <div class="stage-content"><h2>1990s</h2><p>The 1990s saw a massive democratization of software through the open-source movement. In 1991, a student named Linus Torvalds released the Linux kernel, which—symbolized by the penguin mascot, Tux—provided a free alternative to expensive proprietary systems. Meanwhile, the desktop experience matured with the release of Windows 95, which introduced the "Start Menu" and a much more stable GUI. This era also saw the OS become increasingly "network-aware" as the World Wide Web began to integrate deeply into the desktop experience.</p></div>
+    </div>
+
+    <div class="stage" data-keywords="2000s mobile cloud ai android ios">
+      <div class="stage-image"><img src="images/2000s_mobile_cloud.png"></div>
+      <div class="stage-content"><h2>2000s–Present</h2><p>Today, the definition of an operating system has expanded to include our pockets and the "cloud." The mid-2000s saw the launch of iOS and Android, which pivoted the OS toward touch-based interaction, app stores, and constant connectivity. In the modern era, Cloud Computing has shifted many OS responsibilities away from local hardware to remote servers. Modern operating systems like ChromeOS or the latest versions of Windows and macOS act as seamless bridges, synchronizing data across multiple devices and integrating AI to assist users in real-time.</p></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <h3>References</h3>
+  <ul>
+    <li>Silberschatz, A., Galvin, P. B., & Gagne, G. (2018). Operating System Concepts. Wiley.</li>
+    <li>Tanenbaum, A. S., & Bos, H. (2014). Modern Operating Systems. Pearson.</li>
+    <li>Ceruzzi, P. E. (2003). A History of Modern Computing. MIT Press.</li>
+    <li>Ritchie, D. M., & Thompson, K. (1974). "The UNIX Time-Sharing System." Communications of the ACM.</li>
+  </ul>
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+  // ================= SCROLL ANIMATION =================
+  const stages = document.querySelectorAll('.stage');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.25 });
+
+  stages.forEach(stage => observer.observe(stage));
+
+  // ================= SEARCH + AUTO SCROLL =================
+  document.getElementById('searchInput').addEventListener('keyup', function () {
+    const value = this.value.toLowerCase().trim();
+    let firstMatch = null;
+
+    stages.forEach(stage => {
+      const keywords = stage.dataset.keywords.toLowerCase();
+
+      if (keywords.includes(value)) {
+        stage.style.display = 'flex';
+
+        if (!firstMatch) {
+          firstMatch = stage;
+        }
+      } else {
+        stage.style.display = 'none';
+      }
+    });
+
+    // Scroll to first matched result
+    if (firstMatch) {
+      firstMatch.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+    }
+  });
+</script>
+
+
+</body>
+</html>
